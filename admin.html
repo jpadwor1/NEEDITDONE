@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | NEEDITDONE</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="admin">
+  <header class="topbar">
+    <a class="brand" href="index.html">NEEDITDONE</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="request.html">Request Job</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section id="admin-login-view" class="panel auth-panel">
+      <span class="eyebrow">Private Admin View</span>
+      <h1 class="page-title">Admin login</h1>
+      <p class="page-copy">
+        Enter your admin password to view job requests, money totals, and uploaded photos.
+      </p>
+      <form id="admin-login-form" class="auth-form">
+        <label>
+          Admin Password
+          <input name="password" type="password" placeholder="Enter admin password" required>
+        </label>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Log In</button>
+        </div>
+        <p id="admin-login-feedback" class="helper-text"></p>
+      </form>
+    </section>
+
+    <div id="admin-dashboard-view" class="hidden">
+      <section class="dashboard-head">
+        <div>
+          <span class="eyebrow">Private Admin View</span>
+          <h1 class="page-title">Job requests dashboard</h1>
+          <p class="page-copy">
+            Track leads, quotes, payments, and status here. This version uses a real SQLite database and protected admin routes.
+          </p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="request.html">Add Job</a>
+          <button id="admin-logout" class="btn btn-secondary" type="button">Log Out</button>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>New Requests</span>
+          <strong id="stat-new">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Booked Jobs</span>
+          <strong id="stat-booked">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Quoted Total</span>
+          <strong id="stat-quoted">$0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Paid Total</span>
+          <strong id="stat-paid">$0</strong>
+        </article>
+      </section>
+
+      <section class="section-grid admin-layout">
+        <article class="panel">
+          <div class="list-header">
+            <h2>Requests</h2>
+            <button id="clear-all-jobs" class="text-btn" type="button">Clear All</button>
+          </div>
+          <div id="job-list" class="job-list"></div>
+        </article>
+
+        <aside class="panel">
+          <h2>Selected Job</h2>
+          <div id="job-detail" class="detail-card empty-state">
+            Select a job from the list to view details.
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

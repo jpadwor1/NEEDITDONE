@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEEDITDONE App Mockup</title>
+  <style>
+    :root {
+      --bg: #f3efe7;
+      --paper: #fffaf2;
+      --ink: #1f2933;
+      --muted: #6b7280;
+      --line: #dccfb8;
+      --accent: #bf5b2c;
+      --accent-dark: #8f3f1a;
+      --accent-soft: #f3c7a9;
+      --success: #226c4a;
+      --warn: #a35a00;
+      --chip: #efe4d2;
+      --shadow: 0 18px 50px rgba(63, 39, 21, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(191, 91, 44, 0.12), transparent 30%),
+        linear-gradient(180deg, #f8f4ec 0%, #efe6d8 100%);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 32px auto 80px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: rgba(255, 250, 242, 0.82);
+      border: 1px solid rgba(220, 207, 184, 0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      position: sticky;
+      top: 18px;
+      z-index: 10;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .nav a:hover,
+    .nav a:focus {
+      background: var(--chip);
+      color: var(--ink);
+    }
+
+    .page {
+      margin-top: 30px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 250, 242, 0.96);
+      box-shadow: var(--shadow);
+    }
+
+    .page-label {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 0.98;
+    }
+
+    .hero-copy p {
+      margin: 0 0 18px;
+      max-width: 56ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: white;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: #54493b;
+      font-size: 0.92rem;
+    }
+
+    .hero-card,
+    .panel,
+    .stat,
+    .job-card,
+    .message,
+    .table-card,
+    .sidebar-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #fffdf8 0%, #f8f0e4 100%);
+    }
+
+    .hero-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .price-tag {
+      width: fit-content;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-weight: 700;
+    }
+
+    .grid-3,
+    .grid-2,
+    .stats,
+    .jobs,
+    .admin-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 20px;
+    }
+
+    .grid-2 {
+      grid-template-columns: 1fr 1fr;
+      margin-top: 18px;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    .panel h3,
+    .job-card h3,
+    .table-card h3,
+    .sidebar-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .request-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: white;
+      font: inherit;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .helper {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .message {
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .message-badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 108, 74, 0.12);
+      color: var(--success);
+      font-size: 1.9rem;
+      font-weight: 800;
+    }
+
+    .message-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 18px;
+    }
+
+    .stat .label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .stat .value {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .admin-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      margin-top: 18px;
+      align-items: start;
+    }
+
+    .table-card,
+    .sidebar-card,
+    .job-card {
+      padding: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.83rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--chip);
+    }
+
+    .pill.new {
+      background: #fde6c8;
+      color: var(--warn);
+    }
+
+    .pill.contacted {
+      background: #dce9fb;
+      color: #265eaa;
+    }
+
+    .pill.booked {
+      background: #dcefe5;
+      color: var(--success);
+    }
+
+    .jobs {
+      grid-template-columns: 1fr;
+      margin-top: 14px;
+    }
+
+    .job-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .money {
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .footer-note {
+      margin-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .request-layout,
+      .admin-grid,
+      .grid-3,
+      .grid-2,
+      .stats,
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        border-radius: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">NEEDITDONE</div>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#request">Request Job</a>
+        <a href="#thanks">Thank You</a>
+        <a href="#admin">Admin</a>
+      </nav>
+    </header>
+
+    <section class="page" id="home">
+      <div class="page-label">Home Page</div>
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Need work done? Send the job in one minute.</h1>
+          <p>
+            This app should feel fast and trustworthy. People describe the work, upload a photo,
+            leave a phone number, and you get the request right away so you can quote it or book it.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#request">Request a Job</a>
+            <a class="btn btn-secondary" href="#admin">View Admin Mockup</a>
+          </div>
+          <div class="chips">
+            <span class="chip">Handyman</span>
+            <span class="chip">Yard Cleanup</span>
+            <span class="chip">Furniture Assembly</span>
+            <span class="chip">Minor Repairs</span>
+            <span class="chip">Same-Week Requests</span>`r`n            <span class="chip">Other</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div>
+            <p class="muted">How customers will think about it</p>
+            <h3>No calling around. No guessing. Just send the job.</h3>
+            <p class="muted">
+              The card on the home page should make the app feel organized, responsive,
+              and local instead of looking like a generic contact form.
+            </p>
+          </div>
+          <div class="price-tag">Average response: under 30 min</div>
+        </aside>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel">
+          <h3>1. Tell us the job</h3>
+          <p class="muted">A simple form with job type, description, budget, date, and photos.</p>
+        </div>
+        <div class="panel">
+          <h3>2. We review it</h3>
+          <p class="muted">You get the request in your admin dashboard and by email or text.</p>
+        </div>
+        <div class="panel">
+          <h3>3. You get booked</h3>
+          <p class="muted">You call or message the customer back, quote the job, and close it.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Why this layout works</h3>
+          <p class="muted">
+            Customers need confidence quickly. Clear services, a fast CTA, and a simple process
+            reduce friction and get more submissions.
+          </p>
+        </div>
+        <div class="panel">
+          <h3>Good extras later</h3>
+          <p class="muted">
+            Reviews, before-and-after photos, service area map, and real-time status updates can
+            come after the first version starts bringing in leads.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="request">
+      <div class="page-label">Request Form</div>
+      <div class="request-layout">
+        <div class="panel">
+          <h3>Request a Job</h3>
+          <p class="muted">This should be the main money-making page: easy to understand and quick to submit.</p>
+          <form>
+            <div class="field-grid">
+              <label>
+                Full Name
+                <input type="text" placeholder="John Smith">
+              </label>
+              <label>
+                Phone Number
+                <input type="tel" placeholder="(555) 555-5555">
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label>
+                Email
+                <input type="email" placeholder="john@email.com">
+              </label>
+              <label>
+                Job Type
+                <select>
+                  <option>Handyman</option>
+                  <option>Yard Work</option>
+                  <option>Cleaning</option>
+                  <option>Moving Help</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label>
+                Budget
+                <input type="text" placeholder="$100 - $250">
+              </label>
+              <label>
+                Preferred Date
+                <input type="date">
+              </label>
+            </div>
+
+            <label>
+              Job Description
+              <textarea placeholder="Tell us what needs to be done, how big the job is, and anything important to know."></textarea>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Address or Area
+                <input type="text" placeholder="North Sacramento">
+              </label>
+              <label>
+                Upload Photos
+                <input type="file">
+              </label>
+            </div>
+
+            <div class="helper">Tip: asking for photos helps you quote faster and filter out weak leads.</div>
+
+            <div class="actions">
+              <button class="btn btn-primary" type="button">Send Request</button>
+              <button class="btn btn-secondary" type="button">Save for Later</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="panel">
+          <h3>Side Info Card</h3>
+          <p class="muted">Useful info to keep next to the form:</p>
+          <div class="jobs">
+            <div class="job-card">
+              <h3>What people want to know</h3>
+              <div class="job-meta">
+                <span>Response time</span>
+                <span>Service area</span>
+                <span>Typical price range</span>
+              </div>
+              <p class="muted">Example: "Most requests get a reply within 30 minutes during business hours."</p>
+            </div>
+            <div class="job-card">
+              <h3>Suggested trust section</h3>
+              <p class="muted">Add 2 or 3 review quotes, a licensed/insured note if relevant, and a short "how it works" explanation.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="thanks">
+      <div class="page-label">Thank You Page</div>
+      <div class="message">
+        <div class="message-badge">✓</div>
+        <h2>Your job request has been sent.</h2>
+        <p class="muted">
+          This page should reassure people right away. Confirm that their request was received,
+          tell them what happens next, and give them one easy fallback way to reach you.
+        </p>
+        <div class="grid-3">
+          <div class="panel">
+            <h3>What happens now</h3>
+            <p class="muted">You review the request and reply with questions, a quote, or a booking time.</p>
+          </div>
+          <div class="panel">
+            <h3>Expected timing</h3>
+            <p class="muted">Example: "Replies usually go out within 30 minutes from 8am to 6pm."</p>
+          </div>
+          <div class="panel">
+            <h3>Backup contact</h3>
+            <p class="muted">Show your phone number so the customer can call if the job is urgent.</p>
+          </div>
+        </div>
+        <div class="message-actions">
+          <a class="btn btn-primary" href="#home">Back to Home</a>
+          <a class="btn btn-secondary" href="#request">Send Another Request</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="admin">
+      <div class="page-label">Admin Dashboard</div>
+      <div class="admin-head">
+        <div>
+          <h2 style="margin: 0 0 8px;">Job Requests Dashboard</h2>
+          <p class="muted" style="margin: 0;">Private admin page for leads, status tracking, and money overview.</p>
+        </div>
+        <a class="btn btn-primary" href="#request">+ New Manual Job</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="label">New Requests</div>
+          <div class="value">12</div>
+        </div>
+        <div class="stat">
+          <div class="label">Booked Jobs</div>
+          <div class="value">7</div>
+        </div>
+        <div class="stat">
+          <div class="label">Unpaid Amount</div>
+          <div class="value">$1,240</div>
+        </div>
+        <div class="stat">
+          <div class="label">Paid This Month</div>
+          <div class="value">$4,980</div>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="table-card">
+          <h3>Recent Requests</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Job</th>
+                <th>Status</th>
+                <th>Quote</th>
+                <th>Paid</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Maria R.</td>
+                <td>Fence repair</td>
+                <td><span class="pill new">New</span></td>
+                <td class="money">$220</td>
+                <td>$0</td>
+              </tr>
+              <tr>
+                <td>David T.</td>
+                <td>Yard cleanup</td>
+                <td><span class="pill contacted">Contacted</span></td>
+                <td class="money">$180</td>
+                <td>$50</td>
+              </tr>
+              <tr>
+                <td>Angela P.</td>
+                <td>TV mounting</td>
+                <td><span class="pill booked">Booked</span></td>
+                <td class="money">$140</td>
+                <td>$140</td>
+              </tr>
+              <tr>
+                <td>Marcus B.</td>
+                <td>Garage cleanout</td>
+                <td><span class="pill new">New</span></td>
+                <td class="money">$300</td>
+                <td>$0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="sidebar-card">
+          <h3>Selected Job</h3>
+          <div class="jobs">
+            <div class="job-card">
+              <h3>Maria R. - Fence repair</h3>
+              <div class="job-meta">
+                <span>Tomorrow</span>
+                <span>North Sacramento</span>
+                <span>Budget: $200-$250</span>
+              </div>
+              <p class="muted">
+                Back gate dragging on concrete. Wants quick repair before family gathering this weekend.
+              </p>
+              <p><strong>Phone:</strong> (555) 208-4419</p>
+              <p><strong>Status:</strong> New lead</p>
+              <p><strong>Quote:</strong> <span class="money">$220</span></p>
+              <p><strong>Payment:</strong> Unpaid</p>
+            </div>
+
+            <div class="job-card">
+              <h3>Suggested admin actions</h3>
+              <p class="muted">Use buttons like:</p>
+              <div class="chips">
+                <span class="chip">Mark Contacted</span>
+                <span class="chip">Book Job</span>
+                <span class="chip">Update Quote</span>
+                <span class="chip">Mark Paid</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Quick mockup file for planning. If you like this direction, the next step is turning it into a real app.
+    </p>
+  </div>
+</body>
+</html>
+
+

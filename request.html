@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Job | NEEDITDONE</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="request">
+  <header class="topbar">
+    <a class="brand" href="index.html">NEEDITDONE</a>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="request.html">Request Job</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="section-grid form-layout">
+      <article class="panel">
+        <span class="eyebrow">Request Form</span>
+        <h1 class="page-title">Tell us what you need done.</h1>
+        <p class="page-copy">
+          This customer form saves requests into the NEEDITDONE database and can notify you by email and text once your credentials are added.
+        </p>
+
+        <form id="job-request-form" class="form-stack" enctype="multipart/form-data">
+          <div class="field-grid">
+            <label>
+              Full Name
+              <input name="customerName" type="text" placeholder="John Smith" required>
+            </label>
+            <label>
+              Phone Number
+              <input name="phone" type="tel" placeholder="(555) 555-5555" required>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              Email
+              <input name="email" type="email" placeholder="john@email.com" required>
+            </label>
+            <label>
+              Job Type
+              <select name="jobType" required>
+                <option value="Handyman">Handyman</option>
+                <option value="Yard Work">Yard Work</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Moving Help">Moving Help</option>
+                <option value="Furniture Assembly">Furniture Assembly</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              Budget
+              <input name="budget" type="text" placeholder="$100 - $250" required>
+            </label>
+            <label>
+              Preferred Date
+              <input name="preferredDate" type="date" required>
+            </label>
+          </div>
+
+          <label>
+            Address or Service Area
+            <input name="serviceArea" type="text" placeholder="North Sacramento" required>
+          </label>
+
+          <label>
+            Job Description
+            <textarea name="description" placeholder="Tell us what needs to be done, how big the job is, and anything important to know." required></textarea>
+          </label>
+
+          <label>
+            Upload Photo
+            <input name="photo" type="file" accept="image/*">
+          </label>
+
+          <label class="honeypot-field" aria-hidden="true">
+            Website
+            <input name="website" type="text" tabindex="-1" autocomplete="off">
+          </label>
+
+          <p class="helper-text">
+            This version stores requests in a real local database, supports photo uploads, and can send email or text notifications once you add your credentials.
+          </p>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Send Request</button>
+            <a class="btn btn-secondary" href="index.html">Back Home</a>
+          </div>
+          <p id="request-feedback" class="helper-text"></p>
+        </form>
+      </article>
+
+      <aside class="panel side-stack">
+        <div class="info-card">
+          <h3>What customers should know</h3>
+          <p>Reply time, service area, and what kind of jobs you usually accept.</p>
+        </div>
+        <div class="info-card">
+          <h3>Best fields to keep</h3>
+          <p>Phone, email, budget, date, and a clear description make your follow-up much easier.</p>
+        </div>
+        <div class="info-card">
+          <h3>Flexible job type</h3>
+          <p>The form includes an <strong>Other</strong> option so unusual jobs still make it into your pipeline.</p>
+        </div>
+        <div class="info-card">
+          <h3>Photo uploads</h3>
+          <p>Customers can now attach one image directly with the request so you have more context before you reply.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
